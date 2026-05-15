@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agenda de Contatos</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <p class="label">◆ Módulo · Tarefa</p>
+      <h1>Agenda de<br><em>Contatos</em></h1>
+      <p class="subtitle">Cadastre e gerencie seus contatos</p>
+    </header>
+
+    <!-- FORMULÁRIO -->
+    <div class="form-card">
+      <h2><span class="num">1</span> Novo Contato</h2>
+      <div class="form-row">
+        <div class="field">
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" placeholder="Ex: Maria Silva" autocomplete="off" />
+          <span class="error-msg" id="err-nome">Informe o nome.</span>
+        </div>
+        <div class="field">
+          <label for="telefone">Telefone</label>
+          <input type="tel" id="telefone" placeholder="(11) 99999-9999" autocomplete="off" />
+          <span class="error-msg" id="err-tel">Informe o telefone.</span>
+        </div>
+      </div>
+      <button class="btn-add" id="btn-add">+ Cadastrar Contato</button>
+    </div>
+
+    <div class="divider">Lista de contatos</div>
+
+    <!-- TABELA -->
+    <div class="table-section">
+      <div class="table-header-row">
+        <h2>
+          <span class="num" style="background:var(--accent2)">2</span>
+          Contatos
+          <span class="count-badge" id="count">0</span>
+        </h2>
+        <button class="btn-clear" id="btn-clear">Limpar tudo</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Telefone</th>
+              <th>—</th>
+            </tr>
+          </thead>
+          <tbody id="tbody">
+            <tr class="empty-row" id="empty-row">
+              <td colspan="3">Nenhum contato cadastrado ainda.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
